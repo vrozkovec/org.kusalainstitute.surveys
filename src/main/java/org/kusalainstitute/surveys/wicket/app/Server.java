@@ -17,9 +17,9 @@
 package org.kusalainstitute.surveys.wicket.app;
 
 import org.apache.wicket.RuntimeConfigurationType;
+import org.eclipse.jetty.ee10.servlet.SessionHandler;
+import org.eclipse.jetty.ee10.webapp.WebAppContext;
 import org.eclipse.jetty.http.HttpCookie;
-import org.eclipse.jetty.server.session.SessionHandler;
-import org.eclipse.jetty.webapp.WebAppContext;
 
 import name.berries.config.util.WicketAppUtil;
 import name.berries.jetty.JettyRunner;
