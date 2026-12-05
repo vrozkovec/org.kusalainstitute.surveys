@@ -44,6 +44,6 @@ pipeline {
     }
 	tools {
 		maven 'M3'
-		jdk 'temurin-17'
+		jdk 'temurin-21'
 	}
 }

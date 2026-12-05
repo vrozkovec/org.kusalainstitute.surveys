@@ -13,6 +13,7 @@ import java.util.List;
 import org.apache.wicket.Application;
 import org.apache.wicket.markup.head.filter.JavaScriptFilteredIntoFooterHeaderResponse;
 import org.apache.wicket.markup.html.WebPage;
+import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.protocol.http.WebApplication;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.resource.UrlResourceReference;
@@ -76,6 +77,15 @@ public class SurveyApplication extends WebApplication
 
 		getCspSettings().blocking().disabled();
 
+		// Wicket 11 renders required and pattern on fields: validation stays with Wicket's feedback
+		// messages, the browser must not validate before the submit
+		getOnComponentTagListeners().add((component, tag) -> {
+			if (component instanceof Form<?> form && form.isRootForm())
+			{
+				tag.put("novalidate", "novalidate");
+			}
+		});
+
 		getExceptionSettings().setUnexpectedExceptionDisplay(ExceptionSettings.SHOW_EXCEPTION_PAGE);
 
 		getApplicationSettings().setDefaultMaximumUploadSize(Bytes.megabytes(108));
@@ -87,11 +97,10 @@ public class SurveyApplication extends WebApplication
 		settings.setJsResourceFilterName("footer-container");
 		settings.setCssResourceReference(
 			new UrlResourceReference(Url.parse("https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css")));
-		settings.setJsResourceReference(new UrlResourceReference(
-			Url.parse("https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js")));
+		settings.setJsResourceReference(
+			new UrlResourceReference(Url.parse("https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js")));
 		Bootstrap.install(this, settings);
-		getHeaderResponseDecorators()
-			.add(response -> new JavaScriptFilteredIntoFooterHeaderResponse(response, "footer-container"));
+		getHeaderResponseDecorators().add(response -> new JavaScriptFilteredIntoFooterHeaderResponse(response, "footer-container"));
 
 		mountPage("analysis", SituationAnalysisPage.class);
 		mountPage("answers", AnswersPage.class);
@@ -247,8 +256,8 @@ public class SurveyApplication extends WebApplication
 	 * @throws IOException
 	 *             if import fails
 	 */
-	private int importFromJar(ImportService importService, URI jarUri, String resourcePath, boolean isPreSurvey,
-		String type) throws IOException
+	private int importFromJar(ImportService importService, URI jarUri, String resourcePath, boolean isPreSurvey, String type)
+		throws IOException
 	{
 		// For JAR URIs, we need to create a FileSystem if one doesn't exist
 		try (FileSystem fs = FileSystems.newFileSystem(jarUri, Collections.emptyMap()))
@@ -273,8 +282,7 @@ public class SurveyApplication extends WebApplication
 	 * @throws IOException
 	 *             if import fails
 	 */
-	private int importDirectory(ImportService importService, Path dir, boolean isPreSurvey, String type)
-		throws IOException
+	private int importDirectory(ImportService importService, Path dir, boolean isPreSurvey, String type) throws IOException
 	{
 		if (!Files.exists(dir))
 		{
@@ -287,10 +295,7 @@ public class SurveyApplication extends WebApplication
 		List<Path> excelFiles;
 		try (var stream = Files.list(dir))
 		{
-			excelFiles = stream
-				.filter(p -> p.toString().toLowerCase().endsWith(".xlsx"))
-				.filter(Files::isRegularFile)
-				.sorted()
+			excelFiles = stream.filter(p -> p.toString().toLowerCase().endsWith(".xlsx")).filter(Files::isRegularFile).sorted()
 				.toList();
 		}
 
@@ -305,9 +310,7 @@ public class SurveyApplication extends WebApplication
 		int total = 0;
 		for (Path file : excelFiles)
 		{
-			int count = isPreSurvey
-				? importService.importPreSurvey(file)
-				: importService.importPostSurvey(file);
+			int count = isPreSurvey ? importService.importPreSurvey(file) : importService.importPostSurvey(file);
 			LOG.info("  Imported {} records from {}", count, file.getFileName());
 			total += count;
 		}

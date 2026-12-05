@@ -4,7 +4,7 @@ This project analyzes survey data from the Kusala Institute, which provides Engl
 
 ## Technology Stack
 
-- **Framework**: Apache Wicket 10 with wicket-bootstrap
+- **Framework**: Apache Wicket 11 with wicket-bootstrap
 - **Build**: Maven, part of the Berries framework
 - **Database**: MySQL with JDBI
 - **Dependency Injection**: Google Guice
