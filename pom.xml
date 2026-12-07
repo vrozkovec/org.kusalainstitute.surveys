@@ -8,7 +8,7 @@
 	<parent>
 		<groupId>name.berries</groupId>
 		<artifactId>configuration-projects</artifactId>
-		<version>11.0-J21-H5-SNAPSHOT</version>
+		<version>11.0-J21-H6-SNAPSHOT</version>
 		<relativePath>../../_setup/projects/pom.xml</relativePath>
 	</parent>
 
