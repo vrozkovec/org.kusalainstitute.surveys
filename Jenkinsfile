@@ -6,6 +6,11 @@ pipeline {
 		disableConcurrentBuilds() 
 	}
     stages {
+        stage('No New Session save/delete') {
+            steps {
+                failOnNewSessionSaveOrDelete()
+            }
+        }
         stage('Build') {
             steps {
                 stageBuild()
