@@ -17,21 +17,7 @@
 	<name>Kusala Institute Survey Analysis</name>
 	<description>Pre/post survey analysis for English language learning with Latudio app</description>
 
-	<properties>
-		<picocli.version>4.7.6</picocli.version>
-		<deepl.version>1.6.0</deepl.version>
-		<mysql-connector.version>9.3.0</mysql-connector.version>
-	</properties>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>com.squareup.okhttp3</groupId>
-				<artifactId>okhttp</artifactId>
-				<version>4.12.0</version>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>name.berries</groupId>
@@ -45,13 +31,7 @@
 
 		<dependency>
 			<groupId>com.squareup.okhttp3</groupId>
-			<artifactId>okhttp</artifactId>
-			<version>4.12.0</version>
-		</dependency>
-		<dependency>
-			<groupId>com.squareup.okio</groupId>
-			<artifactId>okio</artifactId>
-			<version>3.6.0</version>
+			<artifactId>okhttp-jvm</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>com.squareup.retrofit2</groupId>
@@ -80,6 +60,7 @@
 		<dependency>
 			<groupId>com.google.inject</groupId>
 			<artifactId>guice</artifactId>
+			<classifier>classes</classifier>
 		</dependency>
 
 		<!-- Apache POI for Excel parsing -->
@@ -96,7 +77,6 @@
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
-			<version>${mysql-connector.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.zaxxer</groupId>
@@ -130,14 +110,12 @@
 		<dependency>
 			<groupId>info.picocli</groupId>
 			<artifactId>picocli</artifactId>
-			<version>${picocli.version}</version>
 		</dependency>
 
 		<!-- DeepL API for translation -->
 		<dependency>
 			<groupId>com.deepl.api</groupId>
 			<artifactId>deepl-java</artifactId>
-			<version>${deepl.version}</version>
 		</dependency>
 
 		<!-- JSON processing -->
